@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VordWorld · Заявки на стажёра (HW)</title>
+    <title>VordWorld · Заявки на стажёра (HW) + Telegram Bot</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -126,7 +126,7 @@
             50% { opacity: 0.3; }
         }
 
-        .gist-setup {
+        .bot-setup {
             background: rgba(41, 128, 185, 0.08);
             border: 1px solid rgba(41, 128, 185, 0.15);
             border-radius: 16px;
@@ -139,7 +139,7 @@
             gap: 12px;
         }
 
-        .gist-setup .info {
+        .bot-setup .info {
             display: flex;
             align-items: center;
             gap: 12px;
@@ -147,17 +147,17 @@
             font-size: 14px;
         }
 
-        .gist-setup .info i {
+        .bot-setup .info i {
             color: #6d8cff;
             font-size: 20px;
         }
 
-        .gist-setup .status-text {
+        .bot-setup .status-text {
             color: #8bddb0;
             font-weight: 500;
         }
 
-        .gist-setup .error-text {
+        .bot-setup .error-text {
             color: #f7a8a8;
             font-weight: 500;
         }
@@ -585,6 +585,48 @@
             padding: 10px 22px;
             font-size: 13px;
             border-radius: 60px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #1d6b47, #1a5a3e);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(135deg, #2a8a5a, #1d6b47);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #5a4a25, #4d411f);
+            color: #f5d98b;
+        }
+
+        .btn-warning:hover {
+            background: linear-gradient(135deg, #6b5a2a, #5a4a25);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #6b2f3a, #5a2530);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #8f3f4e, #6b2f3a);
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #8b2f3a, #7a2530);
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: linear-gradient(135deg, #b03f4e, #8b2f3a);
         }
 
         .replies-section {
@@ -688,56 +730,6 @@
             background: linear-gradient(135deg, #4a7ac4, #3568b0);
         }
 
-        .btn-lg {
-            padding: 10px 24px !important;
-            font-size: 14px !important;
-            border-radius: 60px !important;
-        }
-
-        .btn-success {
-            background: linear-gradient(135deg, #1d6b47, #1a5a3e) !important;
-            border-color: rgba(42, 155, 106, 0.3) !important;
-            color: white !important;
-        }
-
-        .btn-success:hover {
-            background: linear-gradient(135deg, #2a8a5a, #1d6b47) !important;
-            box-shadow: 0 8px 30px rgba(29, 107, 71, 0.3) !important;
-        }
-
-        .btn-warning {
-            background: linear-gradient(135deg, #5a4a25, #4d411f) !important;
-            border-color: rgba(196, 160, 53, 0.3) !important;
-            color: #f5d98b !important;
-        }
-
-        .btn-warning:hover {
-            background: linear-gradient(135deg, #6b5a2a, #5a4a25) !important;
-            box-shadow: 0 8px 30px rgba(196, 160, 53, 0.2) !important;
-        }
-
-        .btn-danger {
-            background: linear-gradient(135deg, #6b2f3a, #5a2530) !important;
-            border-color: rgba(165, 74, 90, 0.3) !important;
-            color: white !important;
-        }
-
-        .btn-danger:hover {
-            background: linear-gradient(135deg, #8f3f4e, #6b2f3a) !important;
-            box-shadow: 0 8px 30px rgba(107, 47, 58, 0.3) !important;
-        }
-
-        .btn-delete {
-            background: linear-gradient(135deg, #8b2f3a, #7a2530) !important;
-            border-color: rgba(196, 74, 90, 0.3) !important;
-            color: white !important;
-        }
-
-        .btn-delete:hover {
-            background: linear-gradient(135deg, #b03f4e, #8b2f3a) !important;
-            box-shadow: 0 8px 30px rgba(139, 47, 58, 0.3) !important;
-        }
-
         .view-modal .modal {
             max-width: 750px;
         }
@@ -811,17 +803,32 @@
             to { opacity: 1; transform: translateX(-50%) translateY(0); }
         }
 
+        .bot-config-modal .bot-input {
+            margin: 10px 0;
+            padding: 10px;
+            width: 100%;
+            background: rgba(28, 39, 54, 0.8);
+            border: 1px solid rgba(48, 64, 90, 0.6);
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .bot-config-modal .help-text {
+            font-size: 12px;
+            color: #7e93b5;
+            margin-top: 5px;
+        }
+
         @media (max-width: 600px) {
             .container { padding: 16px; }
             .modal { padding: 20px; }
             .app-detail .detail-label { width: 100px; font-size: 13px; }
             .app-detail .detail-value { font-size: 13px; }
-            .reply-input-area { flex-direction: column; }
-            .reply-input-area .btn-reply { align-self: stretch; justify-content: center; }
             .admin-actions .btn { flex: 1; justify-content: center; font-size: 12px; padding: 8px 14px; }
             .header-actions { flex-direction: column; align-items: stretch; }
             .sync-status { margin-left: 0; justify-content: center; }
-            .gist-setup { flex-direction: column; align-items: stretch; text-align: center; }
+            .bot-setup { flex-direction: column; align-items: stretch; text-align: center; }
         }
 
         .modal::-webkit-scrollbar { width: 6px; }
@@ -848,18 +855,18 @@
             </span>
         </div>
 
-        <!-- СТАТУС GIST -->
-        <div class="gist-setup">
+        <!-- СТАТУС Telegram БОТА -->
+        <div class="bot-setup">
             <div class="info">
-                <i class="fab fa-github"></i>
-                <span>Синхронизация через GitHub Gist: <span class="status-text" id="gistStatus">🔄 Подключение...</span></span>
+                <i class="fab fa-telegram-plane"></i>
+                <span>Telegram бот: <span class="status-text" id="botStatus">⚙️ Проверка...</span></span>
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-                <button class="btn-small" onclick="forceSync()">
-                    <i class="fas fa-sync"></i> Проверить токен
+                <button class="btn-small" onclick="configureBot()">
+                    <i class="fas fa-cog"></i> Настройки бота
                 </button>
-                <button class="btn-small" onclick="resetToken()" style="background:rgba(165,74,90,0.15); border-color:rgba(165,74,90,0.2); color:#f7a8a8;">
-                    <i class="fas fa-key"></i> Сбросить токен
+                <button class="btn-small" onclick="testBotConnection()">
+                    <i class="fas fa-paper-plane"></i> Проверить бота
                 </button>
             </div>
         </div>
@@ -955,7 +962,7 @@
                 </div>
                 <button class="btn-submit" id="submitApplicationBtn"><i class="fas fa-paper-plane"></i> Отправить заявку</button>
                 <div class="footnote">
-                    <i class="fas fa-info-circle"></i> Заявки автоматически синхронизируются между всеми устройствами через GitHub Gist.
+                    <i class="fas fa-info-circle"></i> Заявки автоматически отправляются администраторам в Telegram для быстрого рассмотрения.
                 </div>
             </div>
         </div>
@@ -972,8 +979,41 @@
         </div>
     </div>
 
+    <!-- МОДАЛЬНОЕ ОКНО НАСТРОЙКИ БОТА -->
+    <div class="modal-overlay bot-config-modal" id="botConfigOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="fab fa-telegram-plane"></i> Настройка Telegram бота</h2>
+                <button class="modal-close" onclick="closeBotConfig()">&times;</button>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-key"></i> Токен бота</label>
+                    <input type="text" id="botTokenInput" class="bot-input" placeholder="1234567890:ABCdefGHIjklMNOpqrsTUVwxyz">
+                    <div class="help-text">Текущий: 8842719398:AAG1EBo__d417Zc9xc_Fy2dPNJ61BsSf95Y</div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Ваш Chat ID</label>
+                    <input type="text" id="adminChatIdInput" class="bot-input" placeholder="123456789">
+                    <div class="help-text">Текущий: 8784762148</div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-users"></i> Chat ID группы (опционально)</label>
+                    <input type="text" id="groupChatIdInput" class="bot-input" placeholder="-1001234567890">
+                    <div class="help-text">ID группы, куда бот будет отправлять заявки</div>
+                </div>
+                <button class="btn-submit" onclick="saveBotConfig()">
+                    <i class="fas fa-save"></i> Сохранить
+                </button>
+                <button class="btn-submit" onclick="testBotConnection()" style="background: linear-gradient(135deg, #2d5a3e, #1d4a2e); margin-top: -8px;">
+                    <i class="fas fa-paper-plane"></i> Отправить тест
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // ========== НАСТРОЙКИ ==========
+        // ========== КОНФИГУРАЦИЯ ==========
         const GIST_ID = 'f7faac50fcb55772b924c93c65aa115a';
         const GITHUB_TOKEN = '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';
 
@@ -984,24 +1024,606 @@
         let nextId = 1;
         let syncInterval = null;
         let isSyncing = false;
+        
+        // Telegram Bot настройки (предустановленные значения)
+        let botConfig = {
+            token: '8842719398:AAG1EBo__d417Zc9xc_Fy2dPNJ61BsSf95Y',
+            adminChatId: '8784762148',
+            groupChatId: '8784762148' // По умолчанию используем ваш Chat ID
+        };
 
-        // DOM элементы
-        const modalOverlay = document.getElementById('modalOverlay');
-        const openModalBtn = document.getElementById('openModalBtn');
-        const closeModalBtn = document.getElementById('closeModalBtn');
-        const submitBtn = document.getElementById('submitApplicationBtn');
-        const viewModalOverlay = document.getElementById('viewModalOverlay');
-        const closeViewModalBtn = document.getElementById('closeViewModalBtn');
-        const viewAppTitle = document.getElementById('viewAppTitle');
-        const viewAppContent = document.getElementById('viewAppContent');
-        const toast = document.getElementById('toast');
-        const toastMessage = document.getElementById('toastMessage');
-        const syncStatus = document.getElementById('syncStatus');
-        const syncText = document.getElementById('syncText');
-        const gistStatus = document.getElementById('gistStatus');
+        // ========== ЗАГРУЗКА НАСТРОЕК БОТА ==========
+        function loadBotConfig() {
+            try {
+                const saved = localStorage.getItem('vordworld_bot_config');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    // Обновляем только если есть сохраненные настройки
+                    botConfig = { ...botConfig, ...parsed };
+                }
+                updateBotStatus();
+                verifyBotToken();
+            } catch (e) {
+                console.error('Ошибка загрузки конфига бота:', e);
+                updateBotStatus();
+                verifyBotToken();
+            }
+        }
 
-        // ========== TOAST ==========
+        function saveBotConfigToStorage() {
+            try {
+                localStorage.setItem('vordworld_bot_config', JSON.stringify(botConfig));
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        async function verifyBotToken() {
+            if (!botConfig.token) {
+                updateBotStatus(false, 'Не настроен');
+                return;
+            }
+
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${botConfig.token}/getMe`);
+                const data = await response.json();
+                
+                if (data.ok) {
+                    updateBotStatus(true, `Бот @${data.result.username}`);
+                } else {
+                    updateBotStatus(false, 'Неверный токен');
+                }
+            } catch (error) {
+                updateBotStatus(false, 'Ошибка проверки');
+            }
+        }
+
+        function updateBotStatus(isActive, message) {
+            const botStatusEl = document.getElementById('botStatus');
+            if (isActive) {
+                botStatusEl.textContent = '✅ ' + message;
+                botStatusEl.className = 'status-text';
+            } else if (botConfig.token) {
+                botStatusEl.textContent = '⚠️ ' + (message || 'Проверка...');
+                botStatusEl.className = 'error-text';
+            } else {
+                botStatusEl.textContent = '⚙️ ' + (message || 'Не настроен');
+                botStatusEl.className = 'error-text';
+            }
+        }
+
+        // ========== ОТПРАВКА В TELEGRAM ==========
+        async function sendToTelegram(app) {
+            if (!botConfig.token) {
+                console.log('❌ Telegram бот не настроен');
+                return false;
+            }
+
+            const targetChatId = botConfig.groupChatId || botConfig.adminChatId;
+            if (!targetChatId) {
+                console.log('❌ Chat ID не указан');
+                return false;
+            }
+
+            const statusEmoji = {
+                'pending': '⏳',
+                'accepted': '✅',
+                'rejected': '❌'
+            };
+
+            const message = `📋 <b>НОВАЯ ЗАЯВКА НА СТАЖЁРА</b>
+
+<b>🔖 Заголовок:</b> ${app.title}
+<b>👤 Ник:</b> ${app.author}
+<b>🎂 Возраст:</b> ${app.age || 'Не указан'}
+<b>⏰ Время подачи:</b> ${app.time}
+<b>📊 Статус:</b> ${statusEmoji[app.status] || '⏳'} НА РАССМОТРЕНИИ
+
+<b>📝 О себе:</b>
+${app.about || 'Не указано'}
+
+<b>💼 Опыт модерирования:</b> ${app.modExp || 'Не указан'}
+<b>⚡ Готов уделять время:</b> ${app.timeReady || 'Да'}
+<b>🖥️ FPS 60+:</b> ${app.fps || 'Да'}
+<b>🚫 Наказания за читы:</b> ${app.cheatBan || 'Нет'}
+<b>📅 ОС > 14 дней:</b> ${app.osAge || 'Да'}
+<b>📖 Правила прочитаны:</b> ${app.rules || 'Да'}
+
+<b>🆔 ID заявки:</b> <code>${app.id}</code>`;
+
+            try {
+                const url = `https://api.telegram.org/bot${botConfig.token}/sendMessage`;
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: targetChatId,
+                        text: message,
+                        parse_mode: 'HTML',
+                        reply_markup: {
+                            inline_keyboard: [
+                                [
+                                    {
+                                        text: '✅ Принять',
+                                        callback_data: `accept_${app.id}`
+                                    },
+                                    {
+                                        text: '⏳ На рассмотрение',
+                                        callback_data: `pending_${app.id}`
+                                    },
+                                    {
+                                        text: '❌ Отклонить',
+                                        callback_data: `reject_${app.id}`
+                                    }
+                                ],
+                                [
+                                    {
+                                        text: '💬 Комментировать',
+                                        callback_data: `comment_${app.id}`
+                                    }
+                                ]
+                            ]
+                        }
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.ok) {
+                    console.log('✅ Заявка отправлена в Telegram');
+                    app.telegramMessageId = data.result.message_id;
+                    app.telegramChatId = targetChatId;
+                    saveToLocalStorage();
+                    return true;
+                } else {
+                    console.error('❌ Ошибка отправки в Telegram:', data.description);
+                    return false;
+                }
+            } catch (error) {
+                console.error('❌ Ошибка отправки в Telegram:', error);
+                return false;
+            }
+        }
+
+        async function updateTelegramStatus(app) {
+            if (!botConfig.token || !app.telegramMessageId || !app.telegramChatId) {
+                return false;
+            }
+
+            const statusEmoji = {
+                'pending': '⏳',
+                'accepted': '✅',
+                'rejected': '❌'
+            };
+
+            const statusText = {
+                'pending': 'НА РАССМОТРЕНИИ',
+                'accepted': 'ПРИНЯТО',
+                'rejected': 'ОТКЛОНЕНО'
+            };
+
+            try {
+                const message = `📋 <b>ЗАЯВКА НА СТАЖЁРА</b>
+
+<b>🔖 Заголовок:</b> ${app.title}
+<b>👤 Ник:</b> ${app.author}
+<b>🎂 Возраст:</b> ${app.age || 'Не указан'}
+<b>⏰ Время подачи:</b> ${app.time}
+<b>📊 Статус:</b> ${statusEmoji[app.status] || '⏳'} <b>${statusText[app.status] || 'НА РАССМОТРЕНИИ'}</b>
+
+<b>📝 О себе:</b>
+${app.about || 'Не указано'}
+
+<b>🆔 ID заявки:</b> <code>${app.id}</code>
+
+${app.replies && app.replies.length > 0 ? '\n<b>💬 Комментарии:</b>\n' + app.replies.map(r => `• ${r.author}: ${r.text}`).join('\n') : ''}`;
+
+                const editUrl = `https://api.telegram.org/bot${botConfig.token}/editMessageText`;
+                
+                await fetch(editUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: app.telegramChatId,
+                        message_id: app.telegramMessageId,
+                        text: message,
+                        parse_mode: 'HTML',
+                        reply_markup: {
+                            inline_keyboard: [
+                                [
+                                    {
+                                        text: '✅ Принять',
+                                        callback_data: `accept_${app.id}`
+                                    },
+                                    {
+                                        text: '⏳ На рассмотрение',
+                                        callback_data: `pending_${app.id}`
+                                    },
+                                    {
+                                        text: '❌ Отклонить',
+                                        callback_data: `reject_${app.id}`
+                                    }
+                                ],
+                                [
+                                    {
+                                        text: '💬 Комментировать',
+                                        callback_data: `comment_${app.id}`
+                                    }
+                                ]
+                            ]
+                        }
+                    })
+                });
+                return true;
+            } catch (error) {
+                console.error('Ошибка обновления статуса в Telegram:', error);
+                return false;
+            }
+        }
+
+        async function sendReplyToTelegram(app, reply) {
+            if (!botConfig.token || !app.telegramMessageId || !app.telegramChatId) {
+                return false;
+            }
+
+            try {
+                const url = `https://api.telegram.org/bot${botConfig.token}/sendMessage`;
+                const message = `💬 <b>Новый комментарий к заявке #${app.id}</b>\n<b>👤 ${app.author}</b>\n\n<b>Администратор:</b> ${reply.author}\n<b>Комментарий:</b> ${reply.text}\n<b>Время:</b> ${reply.time}`;
+
+                await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: app.telegramChatId,
+                        text: message,
+                        parse_mode: 'HTML',
+                        reply_to_message_id: app.telegramMessageId
+                    })
+                });
+                return true;
+            } catch (error) {
+                console.error('Ошибка отправки комментария в Telegram:', error);
+                return false;
+            }
+        }
+
+        // ========== ОСНОВНЫЕ ФУНКЦИИ ==========
+        
+        async function submitApplication() {
+            const title = document.getElementById('appTitle').value.trim() || 'Без заголовка';
+            const nick = document.getElementById('appNick').value.trim() || 'Неизвестный';
+            const ageInput = document.getElementById('appAge');
+            const age = parseInt(ageInput.value) || 0;
+            const about = document.getElementById('appAbout').value.trim() || 'Не указано';
+            const modExp = document.getElementById('appModExp').value.trim() || 'Не указан';
+            const timeReady = document.getElementById('appTime').value;
+            const fps = document.getElementById('appFps').value;
+            const cheatBan = document.querySelector('input[name="cheatBan"]:checked')?.value || 'Нет';
+            const osAge = document.querySelector('input[name="osAge"]:checked')?.value || 'Да';
+            const rules = document.querySelector('input[name="rules"]:checked')?.value || 'Да';
+
+            const now = new Date();
+            const timeStr = now.toLocaleString('ru-RU', {
+                day: 'numeric',
+                month: 'short',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            const newApp = {
+                id: nextId++,
+                title: title,
+                author: nick,
+                age: age,
+                about: about,
+                modExp: modExp,
+                timeReady: timeReady,
+                fps: fps,
+                cheatBan: cheatBan,
+                osAge: osAge,
+                rules: rules,
+                status: 'pending',
+                time: timeStr,
+                replies: [],
+                views: 0,
+                telegramMessageId: null,
+                telegramChatId: null
+            };
+
+            applications.unshift(newApp);
+            saveToLocalStorage();
+            await pushToGist();
+            
+            // Отправляем в Telegram
+            const sent = await sendToTelegram(newApp);
+            if (sent) {
+                saveToLocalStorage();
+                await pushToGist();
+                showToast('✅ Заявка отправлена в Telegram!');
+            } else if (!botConfig.token) {
+                showToast('⚠️ Настройте Telegram бота для уведомлений');
+            } else {
+                showToast('⚠️ Заявка сохранена, проверьте настройки бота');
+            }
+
+            document.getElementById('appTitle').value = '';
+            document.getElementById('appNick').value = '';
+            ageInput.value = '';
+            document.getElementById('appAbout').value = '';
+            document.getElementById('appModExp').value = '';
+
+            closeModal();
+            renderApplications();
+        }
+
+        async function changeStatus(appId, newStatus) {
+            const app = applications.find(a => a.id === appId);
+            if (!app) return;
+
+            app.status = newStatus;
+            saveToLocalStorage();
+            await pushToGist();
+            
+            // Обновляем статус в Telegram
+            await updateTelegramStatus(app);
+            
+            renderApplications();
+            openViewModal(appId);
+            
+            const statusText = {
+                'accepted': 'ПРИНЯТО',
+                'pending': 'НА РАССМОТРЕНИИ',
+                'rejected': 'ОТКЛОНЕНО'
+            }[newStatus];
+            showToast(`✅ Статус изменён на "${statusText}"`);
+        }
+
+        async function sendReply(appId) {
+            const textarea = document.getElementById('adminReplyText');
+            if (!textarea) return;
+            
+            const text = textarea.value.trim();
+            if (!text) {
+                showToast('Напишите текст ответа', true);
+                return;
+            }
+
+            const app = applications.find(a => a.id === appId);
+            if (!app) return;
+
+            if (!app.replies) app.replies = [];
+
+            const now = new Date();
+            const timeStr = now.toLocaleString('ru-RU', {
+                day: 'numeric',
+                month: 'short',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            const reply = {
+                author: 'Администратор',
+                text: text,
+                time: timeStr
+            };
+
+            app.replies.push(reply);
+            saveToLocalStorage();
+            await pushToGist();
+            
+            // Отправляем комментарий в Telegram
+            await sendReplyToTelegram(app, reply);
+            await updateTelegramStatus(app);
+            
+            renderApplications();
+            openViewModal(appId);
+            showToast('✅ Комментарий отправлен');
+        }
+
+        async function deleteApplication(appId) {
+            if (!confirm('Вы уверены, что хотите удалить эту анкету?')) return;
+
+            const index = applications.findIndex(a => a.id === appId);
+            if (index === -1) return;
+
+            const app = applications[index];
+            
+            // Удаляем сообщение из Telegram если есть
+            if (app.telegramMessageId && botConfig.token) {
+                try {
+                    await fetch(`https://api.telegram.org/bot${botConfig.token}/deleteMessage`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            chat_id: app.telegramChatId,
+                            message_id: app.telegramMessageId
+                        })
+                    });
+                } catch (e) {
+                    console.error('Ошибка удаления сообщения из Telegram:', e);
+                }
+            }
+
+            applications.splice(index, 1);
+            saveToLocalStorage();
+            await pushToGist();
+            renderApplications();
+            closeViewModal();
+            showToast('🗑️ Анкета удалена');
+        }
+
+        // ========== ОБРАБОТКА WEBHOOK ДЛЯ TELEGRAM ==========
+        async function pollTelegramUpdates() {
+            if (!botConfig.token) return;
+            
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${botConfig.token}/getUpdates?offset=-1&timeout=30`);
+                const data = await response.json();
+                
+                if (data.ok && data.result.length > 0) {
+                    for (const update of data.result) {
+                        if (update.callback_query) {
+                            const query = update.callback_query;
+                            const [action, appId] = query.data.split('_');
+                            const appIdNum = parseInt(appId);
+                            
+                            let responseText = '';
+                            
+                            switch (action) {
+                                case 'accept':
+                                    await changeStatus(appIdNum, 'accepted');
+                                    responseText = '✅ Заявка принята!';
+                                    break;
+                                case 'reject':
+                                    await changeStatus(appIdNum, 'rejected');
+                                    responseText = '❌ Заявка отклонена!';
+                                    break;
+                                case 'pending':
+                                    await changeStatus(appIdNum, 'pending');
+                                    responseText = '⏳ Заявка возвращена на рассмотрение';
+                                    break;
+                                case 'comment':
+                                    responseText = '💬 Напишите ваш комментарий в ответ на это сообщение';
+                                    break;
+                            }
+                            
+                            // Отвечаем на callback query
+                            await fetch(`https://api.telegram.org/bot${botConfig.token}/answerCallbackQuery`, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    callback_query_id: query.id,
+                                    text: responseText
+                                })
+                            });
+                        }
+                        
+                        // Обработка текстовых сообщений (для комментариев)
+                        if (update.message && update.message.reply_to_message) {
+                            const repliedMsg = update.message.reply_to_message;
+                            const msgText = update.message.text;
+                            const fromUser = update.message.from.first_name || 'Администратор';
+                            
+                            // Проверяем, является ли это ответом на заявку
+                            if (repliedMsg.text && repliedMsg.text.includes('ЗАЯВКА')) {
+                                // Ищем ID заявки в тексте
+                                const idMatch = repliedMsg.text.match(/ID заявки:<\/b> <code>(\d+)<\/code>/);
+                                if (idMatch) {
+                                    const appId = parseInt(idMatch[1]);
+                                    const app = applications.find(a => a.id === appId);
+                                    
+                                    if (app) {
+                                        const now = new Date();
+                                        const timeStr = now.toLocaleString('ru-RU', {
+                                            day: 'numeric',
+                                            month: 'short',
+                                            hour: '2-digit',
+                                            minute: '2-digit'
+                                        });
+                                        
+                                        const reply = {
+                                            author: fromUser,
+                                            text: msgText,
+                                            time: timeStr
+                                        };
+                                        
+                                        if (!app.replies) app.replies = [];
+                                        app.replies.push(reply);
+                                        saveToLocalStorage();
+                                        await pushToGist();
+                                        await updateTelegramStatus(app);
+                                        
+                                        // Отправляем подтверждение
+                                        await fetch(`https://api.telegram.org/bot${botConfig.token}/sendMessage`, {
+                                            method: 'POST',
+                                            headers: { 'Content-Type': 'application/json' },
+                                            body: JSON.stringify({
+                                                chat_id: update.message.chat.id,
+                                                text: '✅ Комментарий добавлен к заявке #' + appId,
+                                                reply_to_message_id: update.message.message_id
+                                            })
+                                        });
+                                        
+                                        renderApplications();
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            } catch (error) {
+                console.error('Ошибка polling Telegram:', error);
+            }
+        }
+
+        // ========== КОНФИГУРАЦИЯ БОТА ==========
+        function configureBot() {
+            document.getElementById('botTokenInput').value = botConfig.token || '';
+            document.getElementById('adminChatIdInput').value = botConfig.adminChatId || '';
+            document.getElementById('groupChatIdInput').value = botConfig.groupChatId || '';
+            document.getElementById('botConfigOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBotConfig() {
+            document.getElementById('botConfigOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function saveBotConfig() {
+            botConfig.token = document.getElementById('botTokenInput').value.trim();
+            botConfig.adminChatId = document.getElementById('adminChatIdInput').value.trim();
+            botConfig.groupChatId = document.getElementById('groupChatIdInput').value.trim() || botConfig.adminChatId;
+            
+            saveBotConfigToStorage();
+            updateBotStatus();
+            verifyBotToken();
+            closeBotConfig();
+            showToast('✅ Настройки бота сохранены');
+        }
+
+        async function testBotConnection() {
+            if (!botConfig.token || !botConfig.adminChatId) {
+                showToast('❌ Укажите токен и Chat ID', true);
+                return;
+            }
+            
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${botConfig.token}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: botConfig.adminChatId,
+                        text: '✅ <b>VordWorld Bot активен!</b>\n\nБот успешно настроен и готов принимать заявки.\n\nИспользуйте кнопки ниже для управления заявками.',
+                        parse_mode: 'HTML'
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.ok) {
+                    showToast('✅ Бот работает! Сообщение отправлено');
+                    updateBotStatus(true, 'Бот активен');
+                } else {
+                    showToast('❌ Ошибка: ' + data.description, true);
+                    updateBotStatus(false, data.description);
+                }
+            } catch (error) {
+                showToast('❌ Ошибка соединения', true);
+                updateBotStatus(false, 'Ошибка соединения');
+            }
+        }
+
+        // ========== Toast ==========
         function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
             toastMessage.textContent = message;
             toast.className = 'toast show';
             if (isError) toast.classList.add('error');
@@ -1009,7 +1631,7 @@
             toast._timeout = setTimeout(() => toast.classList.remove('show'), 4000);
         }
 
-        // ========== LOCAL STORAGE ==========
+        // ========== Local Storage ==========
         function loadFromLocalStorage() {
             try {
                 const saved = localStorage.getItem('vordworld_applications');
@@ -1033,7 +1655,7 @@
             } catch (e) { return false; }
         }
 
-        // ========== GITHUB GIST ==========
+        // ========== GitHub Gist ==========
         async function syncFromGist() {
             if (isSyncing) return;
             isSyncing = true;
@@ -1047,111 +1669,34 @@
                     }
                 });
 
-                if (response.status === 401) {
-                    gistStatus.textContent = '❌ Неверный токен';
-                    gistStatus.className = 'error-text';
-                    updateSyncStatus('offline', 'Неверный токен');
-                    showToast('❌ Токен GitHub недействителен. Проверьте настройки.', true);
-                    isSyncing = false;
-                    return;
-                }
-
-                if (response.status === 404) {
-                    await createGistFile();
-                    isSyncing = false;
-                    return;
-                }
-
-                if (!response.ok) {
-                    if (response.status === 403) {
-                        gistStatus.textContent = '⚠️ Лимит запросов';
-                        gistStatus.className = 'error-text';
-                        updateSyncStatus('offline', 'Лимит запросов');
-                        isSyncing = false;
-                        return;
-                    }
-                    throw new Error(`HTTP ${response.status}`);
-                }
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
                 const data = await response.json();
                 const files = data.files || {};
                 const dataFile = files['vordworld_data.json'] || files['data.json'];
                 
-                if (!dataFile || !dataFile.content) {
-                    await createGistFile();
-                    isSyncing = false;
-                    return;
+                if (dataFile && dataFile.content) {
+                    const parsed = JSON.parse(dataFile.content);
+                    const remoteApps = parsed.applications || [];
+                    const remoteNextId = parsed.nextId || 1;
+
+                    remoteApps.forEach(remoteApp => {
+                        const exists = applications.some(a => a.id === remoteApp.id);
+                        if (!exists) {
+                            applications.push(remoteApp);
+                        }
+                    });
+
+                    if (remoteNextId > nextId) nextId = remoteNextId;
                 }
 
-                const content = dataFile.content;
-                const parsed = JSON.parse(content);
-                const remoteApps = parsed.applications || [];
-                const remoteNextId = parsed.nextId || 1;
-
-                let newApps = 0;
-                remoteApps.forEach(remoteApp => {
-                    const exists = applications.some(a => a.id === remoteApp.id);
-                    if (!exists) {
-                        applications.push(remoteApp);
-                        newApps++;
-                    }
-                });
-
-                if (remoteNextId > nextId) {
-                    nextId = remoteNextId;
-                }
-
-                if (newApps > 0) {
-                    saveToLocalStorage();
-                    renderApplications();
-                    showToast(`📥 Загружено ${newApps} новых заявок`);
-                }
-
-                gistStatus.textContent = '✅ Синхронизировано';
-                gistStatus.className = 'status-text';
-                updateSyncStatus('online', 'Синхронизация через Gist');
-
+                updateSyncStatus('online', 'Синхронизировано');
             } catch (error) {
                 console.error('Ошибка синхронизации:', error);
-                gistStatus.textContent = '⚠️ Ошибка соединения';
-                gistStatus.className = 'error-text';
                 updateSyncStatus('offline', 'Ошибка синхронизации');
             }
 
             isSyncing = false;
-        }
-
-        async function createGistFile() {
-            try {
-                const initData = { applications: [], nextId: 1 };
-                const response = await fetch(`https://api.github.com/gists/${GIST_ID}`, {
-                    method: 'PATCH',
-                    headers: {
-                        'Authorization': `token ${GITHUB_TOKEN}`,
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/vnd.github.v3+json',
-                        'User-Agent': 'VordWorld-App/1.0'
-                    },
-                    body: JSON.stringify({
-                        files: {
-                            'vordworld_data.json': {
-                                content: JSON.stringify(initData, null, 2)
-                            }
-                        }
-                    })
-                });
-
-                if (response.ok) {
-                    gistStatus.textContent = '✅ Файл создан';
-                    gistStatus.className = 'status-text';
-                    showToast('✅ Файл данных создан в Gist');
-                    return true;
-                }
-                return false;
-            } catch (e) {
-                console.error('Ошибка создания файла:', e);
-                return false;
-            }
         }
 
         async function pushToGist() {
@@ -1159,11 +1704,7 @@
             isSyncing = true;
 
             try {
-                const data = {
-                    applications: applications,
-                    nextId: nextId
-                };
-
+                const data = { applications, nextId };
                 const response = await fetch(`https://api.github.com/gists/${GIST_ID}`, {
                     method: 'PATCH',
                     headers: {
@@ -1182,15 +1723,8 @@
                 });
 
                 if (response.ok) {
-                    gistStatus.textContent = '✅ Синхронизировано';
-                    gistStatus.className = 'status-text';
-                    updateSyncStatus('online', 'Синхронизация через Gist');
-                } else if (response.status === 401) {
-                    gistStatus.textContent = '❌ Неверный токен';
-                    gistStatus.className = 'error-text';
-                    updateSyncStatus('offline', 'Неверный токен');
+                    updateSyncStatus('online', 'Синхронизировано');
                 }
-
             } catch (error) {
                 console.error('Ошибка отправки в Gist:', error);
             }
@@ -1199,21 +1733,16 @@
         }
 
         function forceSync() {
-            gistStatus.textContent = '🔄 Синхронизация...';
-            gistStatus.className = 'status-text';
             updateSyncStatus('syncing', 'Синхронизация...');
             syncFromGist();
             showToast('🔄 Синхронизация запущена');
         }
 
         function resetToken() {
-            if (!confirm('Сбросить токен GitHub? Вы сможете ввести новый.')) return;
+            if (!confirm('Сбросить токен GitHub?')) return;
             localStorage.removeItem('vordworld_github_token');
-            gistStatus.textContent = '❌ Токен не установлен';
-            gistStatus.className = 'error-text';
             updateSyncStatus('offline', 'Токен не установлен');
             showToast('🗑️ Токен сброшен');
-            // Перезагружаем страницу, чтобы ввести новый токен
             location.reload();
         }
 
@@ -1225,10 +1754,11 @@
         }
 
         function updateSyncStatus(status, text) {
-            syncStatus.className = 'sync-status';
+            const syncStatus = document.getElementById('syncStatus');
             const icon = syncStatus.querySelector('i');
             const span = syncStatus.querySelector('span');
             
+            syncStatus.className = 'sync-status';
             if (status === 'online') {
                 icon.className = 'fas fa-circle online';
                 span.textContent = text || 'Синхронизировано';
@@ -1241,28 +1771,7 @@
             }
         }
 
-        // ========== ОПРЕДЕЛЕНИЕ АДМИНА ==========
-        async function checkAdminStatus() {
-            try {
-                const response = await fetch('https://api.ipify.org?format=json');
-                const data = await response.json();
-                userIP = data.ip;
-                console.log('Ваш IP:', userIP);
-
-                const adminIPs = ['5.165.104.8', '127.0.0.1', '::1', '192.168.1.1'];
-                isAdmin = adminIPs.includes(userIP);
-
-                renderApplications();
-            } catch (error) {
-                console.error('Ошибка получения IP:', error);
-                if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-                    isAdmin = true;
-                    renderApplications();
-                }
-            }
-        }
-
-        // ========== РЕНДЕР ЗАЯВОК ==========
+        // ========== Рендер ==========
         function renderApplications() {
             const container = document.getElementById('applicationsList');
             const countNumber = document.getElementById('countNumber');
@@ -1304,6 +1813,7 @@
                                 <span><i class="fas fa-user"></i> ${app.author || 'Неизвестный'}</span>
                                 <span><i class="far fa-clock"></i> ${app.time || 'Неизвестно'}</span>
                                 <span><i class="far fa-comment"></i> ${(app.replies && app.replies.length) || 0} ответов</span>
+                                ${app.telegramMessageId ? '<span><i class="fab fa-telegram-plane"></i> В боте</span>' : ''}
                             </div>
                         </div>
                         <div>
@@ -1317,12 +1827,11 @@
             if (countNumber) countNumber.textContent = pendingCount;
         }
 
-        // ========== ОТКРЫТИЕ ПРОСМОТРА АНКЕТЫ ==========
         function openViewModal(appId) {
             const app = applications.find(a => a.id === appId);
             if (!app) return;
 
-            viewAppTitle.textContent = app.title || 'Просмотр анкеты';
+            document.getElementById('viewAppTitle').textContent = app.title || 'Просмотр анкеты';
 
             let statusText = 'НА РАССМОТРЕНИИ';
             let statusColor = '#f5d98b';
@@ -1401,22 +1910,28 @@
                         <span class="detail-label"><i class="fas fa-desktop"></i> FPS 60+</span>
                         <span class="detail-value">${app.fps || 'Да'}</span>
                     </div>
+                    ${app.telegramMessageId ? `
+                    <div class="detail-row">
+                        <span class="detail-label"><i class="fab fa-telegram-plane"></i> Telegram</span>
+                        <span class="detail-value" style="color: #6d8cff;">Отправлено в бота</span>
+                    </div>
+                    ` : ''}
                 </div>
             `;
 
             if (isAdmin) {
                 html += `
                     <div class="admin-actions">
-                        <button class="btn btn-success btn-lg" onclick="changeStatus(${app.id}, 'accepted')">
+                        <button class="btn btn-success" onclick="changeStatus(${app.id}, 'accepted')">
                             <i class="fas fa-check"></i> Принять
                         </button>
-                        <button class="btn btn-warning btn-lg" onclick="changeStatus(${app.id}, 'pending')">
+                        <button class="btn btn-warning" onclick="changeStatus(${app.id}, 'pending')">
                             <i class="fas fa-clock"></i> На рассмотрение
                         </button>
-                        <button class="btn btn-danger btn-lg" onclick="changeStatus(${app.id}, 'rejected')">
+                        <button class="btn btn-danger" onclick="changeStatus(${app.id}, 'rejected')">
                             <i class="fas fa-times"></i> Отклонить
                         </button>
-                        <button class="btn btn-delete btn-lg" onclick="deleteApplication(${app.id})">
+                        <button class="btn btn-delete" onclick="deleteApplication(${app.id})">
                             <i class="fas fa-trash"></i> Удалить
                         </button>
                     </div>
@@ -1437,195 +1952,94 @@
                 }
             }
 
-            viewAppContent.innerHTML = html;
-            viewModalOverlay.classList.add('active');
+            document.getElementById('viewAppContent').innerHTML = html;
+            document.getElementById('viewModalOverlay').classList.add('active');
             document.body.style.overflow = 'hidden';
         }
 
-        // ========== УДАЛЕНИЕ ==========
-        async function deleteApplication(appId) {
-            if (!confirm('Вы уверены, что хотите удалить эту анкету?')) return;
-
-            const index = applications.findIndex(a => a.id === appId);
-            if (index === -1) return;
-
-            applications.splice(index, 1);
-            saveToLocalStorage();
-            await pushToGist();
-            renderApplications();
-            closeViewModal();
-            showToast('🗑️ Анкета удалена');
-        }
-
-        // ========== ОТВЕТ ==========
-        async function sendReply(appId) {
-            const textarea = document.getElementById('adminReplyText');
-            if (!textarea) return;
-            
-            const text = textarea.value.trim();
-            if (!text) {
-                showToast('Напишите текст ответа', true);
-                return;
-            }
-
-            const app = applications.find(a => a.id === appId);
-            if (!app) return;
-
-            if (!app.replies) app.replies = [];
-
-            const now = new Date();
-            const timeStr = now.toLocaleString('ru-RU', {
-                day: 'numeric',
-                month: 'short',
-                hour: '2-digit',
-                minute: '2-digit'
-            });
-
-            app.replies.push({
-                author: 'Администратор',
-                text: text,
-                time: timeStr
-            });
-
-            saveToLocalStorage();
-            await pushToGist();
-            renderApplications();
-            openViewModal(appId);
-            showToast('✅ Ответ отправлен');
-        }
-
-        // ========== СМЕНА СТАТУСА ==========
-        async function changeStatus(appId, newStatus) {
-            const app = applications.find(a => a.id === appId);
-            if (!app) return;
-
-            app.status = newStatus;
-            saveToLocalStorage();
-            await pushToGist();
-            renderApplications();
-            openViewModal(appId);
-            
-            const statusText = {
-                'accepted': 'ПРИНЯТО',
-                'pending': 'НА РАССМОТРЕНИИ',
-                'rejected': 'ОТКЛОНЕНО'
-            }[newStatus];
-            showToast(`✅ Статус изменён на "${statusText}"`);
-        }
-
-        // ========== ЗАКРЫТИЕ ПРОСМОТРА ==========
         function closeViewModal() {
-            viewModalOverlay.classList.remove('active');
+            document.getElementById('viewModalOverlay').classList.remove('active');
             document.body.style.overflow = '';
         }
 
-        // ========== ОТПРАВКА ЗАЯВКИ ==========
-        async function submitApplication() {
-            const title = document.getElementById('appTitle').value.trim() || 'Без заголовка';
-            const nick = document.getElementById('appNick').value.trim() || 'Неизвестный';
-            const ageInput = document.getElementById('appAge');
-            const age = parseInt(ageInput.value) || 0;
-            const about = document.getElementById('appAbout').value.trim() || 'Не указано';
-            const modExp = document.getElementById('appModExp').value.trim() || 'Не указан';
-            const timeReady = document.getElementById('appTime').value;
-            const fps = document.getElementById('appFps').value;
-            const cheatBan = document.querySelector('input[name="cheatBan"]:checked')?.value || 'Нет';
-            const osAge = document.querySelector('input[name="osAge"]:checked')?.value || 'Да';
-            const rules = document.querySelector('input[name="rules"]:checked')?.value || 'Да';
-
-            const now = new Date();
-            const timeStr = now.toLocaleString('ru-RU', {
-                day: 'numeric',
-                month: 'short',
-                hour: '2-digit',
-                minute: '2-digit'
-            });
-
-            const newApp = {
-                id: nextId++,
-                title: title,
-                author: nick,
-                age: age,
-                about: about,
-                modExp: modExp,
-                timeReady: timeReady,
-                fps: fps,
-                cheatBan: cheatBan,
-                osAge: osAge,
-                rules: rules,
-                status: 'pending',
-                time: timeStr,
-                replies: [],
-                views: 0
-            };
-
-            applications.unshift(newApp);
-            saveToLocalStorage();
-            await pushToGist();
-
-            document.getElementById('appTitle').value = '';
-            document.getElementById('appNick').value = '';
-            ageInput.value = '';
-            document.getElementById('appAbout').value = '';
-            document.getElementById('appModExp').value = '';
-
-            closeModal();
-            renderApplications();
-            showToast('✅ Заявка успешно подана!');
-        }
-
-        // ========== МОДАЛКИ ==========
         function openModal() {
-            modalOverlay.classList.add('active');
+            document.getElementById('modalOverlay').classList.add('active');
             document.body.style.overflow = 'hidden';
         }
 
         function closeModal() {
-            modalOverlay.classList.remove('active');
+            document.getElementById('modalOverlay').classList.remove('active');
             document.body.style.overflow = '';
         }
 
-        // ========== ОБРАБОТЧИКИ ==========
-        openModalBtn.addEventListener('click', openModal);
-        closeModalBtn.addEventListener('click', closeModal);
+        async function checkAdminStatus() {
+            try {
+                const response = await fetch('https://api.ipify.org?format=json');
+                const data = await response.json();
+                userIP = data.ip;
 
-        modalOverlay.addEventListener('click', function(e) {
-            if (e.target === modalOverlay) closeModal();
-        });
-
-        viewModalOverlay.addEventListener('click', function(e) {
-            if (e.target === viewModalOverlay) closeViewModal();
-        });
-
-        closeViewModalBtn.addEventListener('click', closeViewModal);
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                closeModal();
-                closeViewModal();
+                const adminIPs = ['5.165.104.8', '127.0.0.1', '::1', '192.168.1.1'];
+                isAdmin = adminIPs.includes(userIP);
+                renderApplications();
+            } catch (error) {
+                if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+                    isAdmin = true;
+                    renderApplications();
+                }
             }
-        });
-
-        submitBtn.addEventListener('click', submitApplication);
+        }
 
         // ========== ИНИЦИАЛИЗАЦИЯ ==========
         document.addEventListener('DOMContentLoaded', function() {
-            console.log('🚀 VordWorld загружен!');
+            console.log('🚀 VordWorld + Telegram Bot загружен!');
             console.log('📡 Gist ID:', GIST_ID);
-            console.log('🔑 Токен GitHub:', GITHUB_TOKEN ? '✅ Установлен' : '❌ Отсутствует');
+            console.log('🤖 Bot Token:', botConfig.token ? '✅ ' + botConfig.token.substring(0, 10) + '...' : '❌ Отсутствует');
+            console.log('👤 Chat ID:', botConfig.adminChatId || '❌ Отсутствует');
             
             loadFromLocalStorage();
+            loadBotConfig();
             renderApplications();
             checkAdminStatus();
             
-            // Запускаем синхронизацию
-            gistStatus.textContent = '🔄 Подключение...';
-            updateSyncStatus('syncing', 'Подключение к Gist...');
+            updateSyncStatus('syncing', 'Подключение...');
             
             setTimeout(async () => {
                 await syncFromGist();
                 startSync();
+                
+                // Запускаем polling Telegram каждые 3 секунды
+                if (botConfig.token) {
+                    setInterval(pollTelegramUpdates, 3000);
+                    console.log('🔄 Polling Telegram запущен');
+                }
             }, 500);
+
+            // Обработчики кнопок
+            document.getElementById('openModalBtn').addEventListener('click', openModal);
+            document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+            document.getElementById('submitApplicationBtn').addEventListener('click', submitApplication);
+            
+            document.getElementById('modalOverlay').addEventListener('click', function(e) {
+                if (e.target === this) closeModal();
+            });
+            
+            document.getElementById('viewModalOverlay').addEventListener('click', function(e) {
+                if (e.target === this) closeViewModal();
+            });
+            
+            document.getElementById('closeViewModalBtn').addEventListener('click', closeViewModal);
+            
+            document.getElementById('botConfigOverlay').addEventListener('click', function(e) {
+                if (e.target === this) closeBotConfig();
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeModal();
+                    closeViewModal();
+                    closeBotConfig();
+                }
+            });
         });
     </script>
 </body>
