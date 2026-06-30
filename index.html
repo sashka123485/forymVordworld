@@ -179,22 +179,6 @@
             transform: translateY(-1px);
         }
 
-        .btn-danger-small {
-            background: rgba(165, 74, 90, 0.15);
-            border: 1px solid rgba(165, 74, 90, 0.2);
-            color: #f7a8a8;
-            padding: 6px 16px;
-            border-radius: 40px;
-            cursor: pointer;
-            font-size: 13px;
-            transition: all 0.3s ease;
-            font-weight: 500;
-        }
-
-        .btn-danger-small:hover {
-            background: rgba(165, 74, 90, 0.3);
-        }
-
         .applications-panel {
             background: rgba(16, 23, 31, 0.6);
             backdrop-filter: blur(10px);
@@ -827,34 +811,6 @@
             to { opacity: 1; transform: translateX(-50%) translateY(0); }
         }
 
-        .token-instructions {
-            background: rgba(41, 128, 185, 0.05);
-            border: 1px solid rgba(41, 128, 185, 0.1);
-            border-radius: 12px;
-            padding: 14px 18px;
-            margin: 10px 0;
-            font-size: 13px;
-            color: #a5b9d9;
-            line-height: 1.6;
-        }
-
-        .token-instructions strong {
-            color: #6d8cff;
-        }
-
-        .token-instructions ol {
-            padding-left: 20px;
-            margin: 6px 0;
-        }
-
-        .token-instructions code {
-            background: rgba(28, 39, 54, 0.6);
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 12px;
-            color: #6d8cff;
-        }
-
         @media (max-width: 600px) {
             .container { padding: 16px; }
             .modal { padding: 20px; }
@@ -887,43 +843,23 @@
                 <i class="fas fa-plus"></i> Создать тему
             </button>
             <span class="sync-status" id="syncStatus">
-                <i class="fas fa-circle online"></i>
-                <span id="syncText">Синхронизировано</span>
+                <i class="fas fa-circle syncing"></i>
+                <span id="syncText">Подключение...</span>
             </span>
         </div>
 
-        <!-- НАСТРОЙКА GITHUB GIST -->
+        <!-- СТАТУС GIST -->
         <div class="gist-setup">
             <div class="info">
                 <i class="fab fa-github"></i>
-                <span>Синхронизация через GitHub Gist: <span class="status-text" id="gistStatus">✅ Синхронизировано</span></span>
+                <span>Синхронизация через GitHub Gist: <span class="status-text" id="gistStatus">🔄 Подключение...</span></span>
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
                 <button class="btn-small" onclick="forceSync()">
                     <i class="fas fa-sync"></i> Проверить токен
                 </button>
-                <button class="btn-danger-small" onclick="resetToken()">
+                <button class="btn-small" onclick="resetToken()" style="background:rgba(165,74,90,0.15); border-color:rgba(165,74,90,0.2); color:#f7a8a8;">
                     <i class="fas fa-key"></i> Сбросить токен
-                </button>
-            </div>
-        </div>
-
-        <!-- ИНСТРУКЦИЯ ПО ТОКЕНУ (скрыта, так как токен уже установлен) -->
-        <div class="token-instructions" id="tokenInstructions" style="display:none;">
-            <i class="fas fa-info-circle" style="color:#6d8cff;"></i>
-            <strong>Как создать правильный токен GitHub:</strong>
-            <ol>
-                <li>Зайдите в <a href="https://github.com/settings/tokens" target="_blank" style="color:#6d8cff;">Settings → Developer settings → Personal access tokens</a></li>
-                <li>Нажмите <strong>Generate new token (classic)</strong></li>
-                <li>Название: <code>vordworld</code></li>
-                <li>Выберите галочку <strong>gist</strong></li>
-                <li>Нажмите <strong>Generate token</strong> и скопируйте токен</li>
-                <li>Введите токен в поле ниже и нажмите <strong>Сохранить</strong></li>
-            </ol>
-            <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
-                <input type="text" id="newTokenInput" placeholder="Вставьте новый токен GitHub..." style="flex:1; min-width:200px; background:rgba(28,39,54,0.6); border:1px solid rgba(48,64,90,0.4); border-radius:12px; padding:10px 14px; color:#eef4ff; font-size:14px; outline:none;">
-                <button class="btn-small" onclick="saveNewToken()" style="background:rgba(42,155,106,0.2); border-color:rgba(42,155,106,0.3); color:#8bddb0;">
-                    <i class="fas fa-save"></i> Сохранить
                 </button>
             </div>
         </div>
@@ -1039,7 +975,7 @@
     <script>
         // ========== НАСТРОЙКИ ==========
         const GIST_ID = 'f7faac50fcb55772b924c93c65aa115a';
-        const GITHUB_TOKEN = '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';
+        const GITHUB_TOKEN = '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';
 
         // ========== ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ==========
         let isAdmin = false;
@@ -1115,17 +1051,18 @@
                     gistStatus.textContent = '❌ Неверный токен';
                     gistStatus.className = 'error-text';
                     updateSyncStatus('offline', 'Неверный токен');
-                    showToast('❌ Токен GitHub недействителен. Создайте новый.', true);
+                    showToast('❌ Токен GitHub недействителен. Проверьте настройки.', true);
+                    isSyncing = false;
+                    return;
+                }
+
+                if (response.status === 404) {
+                    await createGistFile();
                     isSyncing = false;
                     return;
                 }
 
                 if (!response.ok) {
-                    if (response.status === 404) {
-                        await createGistFile();
-                        isSyncing = false;
-                        return;
-                    }
                     if (response.status === 403) {
                         gistStatus.textContent = '⚠️ Лимит запросов';
                         gistStatus.className = 'error-text';
@@ -1151,7 +1088,6 @@
                 const remoteApps = parsed.applications || [];
                 const remoteNextId = parsed.nextId || 1;
 
-                // Объединяем заявки
                 let newApps = 0;
                 remoteApps.forEach(remoteApp => {
                     const exists = applications.some(a => a.id === remoteApp.id);
@@ -1271,13 +1207,14 @@
         }
 
         function resetToken() {
-            if (!confirm('Удалить сохранённый токен GitHub?')) return;
+            if (!confirm('Сбросить токен GitHub? Вы сможете ввести новый.')) return;
             localStorage.removeItem('vordworld_github_token');
-            document.getElementById('tokenInstructions').style.display = 'block';
-            gistStatus.textContent = '❌ Токен удалён';
+            gistStatus.textContent = '❌ Токен не установлен';
             gistStatus.className = 'error-text';
             updateSyncStatus('offline', 'Токен не установлен');
-            showToast('🗑️ Токен удалён');
+            showToast('🗑️ Токен сброшен');
+            // Перезагружаем страницу, чтобы ввести новый токен
+            location.reload();
         }
 
         function startSync() {
